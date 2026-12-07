@@ -1,0 +1,26 @@
+name: HTML CI/CD Pipeline
+on:
+  push:
+    paths: ['**.html']
+jobs:
+  ci-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML syntax
+        uses: Cyb3r-Jak3/html5validator-action@v7
+  cd-deploy:
+    needs: ci-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
